@@ -16,6 +16,18 @@ Primera versión de la app educativa para Judy: Español y Matemáticas, instala
 - Modo adulto con PIN: presupuesto, entrega de recompensas y edición del banco de palabras.
 - Recursos de la app, contenido y tipografías incluidos en el precache de la PWA. No hay APIs de contenido ni fuentes remotas.
 
+## Analizar el proyecto con Engi AI
+
+Desde la raíz de JudyQuest, instala las dependencias con `npm ci`. En un entorno virtual de Python 3.11 o superior, instala la versión de Engi AI con soporte TypeScript desde tu copia local con `python -m pip install /ruta/al/checkout/de/engi-ai`. Con ese entorno activo puedes ejecutar:
+
+```bash
+npm run engi
+npm run engi -- src/content/math-exam.ts
+npm run --silent engi -- src/content/math-exam.ts --depth 1 --json
+```
+
+El primer comando resume el proyecto. El segundo muestra qué archivos importan el módulo del examen y qué pruebas están conectadas a él. El tercero devuelve un informe JSON limitado a las dependencias directas. Una referencia marcada «solo tipos» cuenta para el análisis de cambios en TypeScript. El análisis trabaja con los archivos fuente y se ejecuta en la computadora de desarrollo.
+
 ## Estado y validación
 
 La evidencia técnica, el despliegue confirmado y la lista para la tablet están en [docs/validacion-r1.md](docs/validacion-r1.md). R1 está implementada; la aceptación con Judy sigue pendiente.
